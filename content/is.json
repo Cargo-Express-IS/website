@@ -70,7 +70,11 @@
       {
         "icon": "fish",
         "title": "Ferskar sjávarafurðir",
-        "text": "Ferskur fiskur og sjávarafurðir frá Íslandi á markaði erlendis. Yfir 4.000 hitastýrðar sendingar afgreiddar fyrir viðskiptavini okkar."
+        "text": "Ferskur fiskur og sjávarafurðir frá Íslandi á markaði erlendis. Yfir 4.000 hitastýrðar sendingar afgreiddar fyrir viðskiptavini okkar.",
+        "list": [
+          "Ferskur hvítfiskur",
+          "Ferskur lax"
+        ]
       },
       {
         "icon": "pharma",
@@ -114,10 +118,10 @@
       "seasonal": "Árstíðabundið"
     },
     "onward": {
-      "dhl": "Tengistöð í East Midlands og þaðan um alþjóðlegt net DHL, t.d. til Ameríku.",
-      "finnair": "Helsinki og þaðan til Norðurlanda, Eystrasaltsríkja og Asíu.",
+      "dhl": "Tengistöð í East Midlands og þaðan um alþjóðlegt net DHL, t.d. til Ameríku, Asíu eða Evrópu.",
+      "finnair": "Helsinki og þaðan til Norðurlanda, Evrópu og Asíu.",
       "airbaltic": "Riga og þaðan til Eystrasaltsríkja og Evrópu, t.d. Madrídar.",
-      "united": "Chicago og þaðan um Bandaríkin og Rómönsku Ameríku.",
+      "united": "Chicago og þaðan um Ameríku.",
       "aircanada": "Toronto / Montréal og þaðan um Kanada og víðar.",
       "norwegian": "Osló og þaðan um Noreg og Skandinavíu."
     },

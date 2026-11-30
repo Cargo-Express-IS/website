@@ -70,7 +70,11 @@
       {
         "icon": "fish",
         "title": "Fresh seafood shipments",
-        "text": "Fresh fish and seafood from Iceland to markets abroad. Over 4,000 temperature-controlled shipments handled for our customers."
+        "text": "Fresh fish and seafood from Iceland to markets abroad. Over 4,000 temperature-controlled shipments handled for our customers.",
+        "list": [
+          "Fresh whitefish",
+          "Fresh salmon"
+        ]
       },
       {
         "icon": "pharma",
@@ -114,10 +118,10 @@
       "seasonal": "Seasonal"
     },
     "onward": {
-      "dhl": "East Midlands hub, then DHL's global network, e.g. the Americas.",
-      "finnair": "Helsinki, then the Nordics, Baltics and Asia.",
+      "dhl": "East Midlands hub, then DHL's global network, e.g. the Americas, Asia or Europe.",
+      "finnair": "Helsinki, then the Nordics, Europe and Asia.",
       "airbaltic": "Riga, then the Baltics and Europe, e.g. Madrid.",
-      "united": "Chicago, then the US and Latin America.",
+      "united": "Chicago, then across the Americas.",
       "aircanada": "Toronto / Montréal, then Canada and beyond.",
       "norwegian": "Oslo, then Norway and Scandinavia."
     },
