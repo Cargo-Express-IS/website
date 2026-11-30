@@ -304,16 +304,7 @@
       {
         "h": "Réttindi þín",
         "p": [
-          "Þú átt rétt á að:",
-          [
-            "fá að vita hvaða persónuupplýsingar við höfum um þig og fá afrit af þeim;",
-            "fá rangar upplýsingar leiðréttar;",
-            "fá upplýsingum eytt þegar við þurfum þær ekki lengur eða höfum ekki lagagrundvöll til að geyma þær;",
-            "fá vinnslu takmarkaða í ákveðnum tilvikum;",
-            "fá upplýsingar sem þú lést okkur í té á algengu tölvutæku formi (flutningsréttur);",
-            "andmæla vinnslu sem byggir á lögmætum hagsmunum okkar."
-          ],
-          "Skrifaðu á {info}. Við svörum innan mánaðar. Ef þú ert ekki sátt(ur) við svarið getur þú lagt fram kvörtun hjá Persónuvernd (www.personuvernd.is)."
+          "Þú getur óskað eftir að sjá, leiðrétta eða eyða persónuupplýsingum sem við höfum um þig með því að skrifa á {info}. Ef eitthvað er óljóst, hafðu þá fyrst samband við okkur. Þú átt einnig rétt á að kvarta til Persónuverndar (www.personuvernd.is)."
         ]
       },
       {

@@ -304,16 +304,7 @@
       {
         "h": "Your rights",
         "p": [
-          "You have the right to:",
-          [
-            "see the personal data we hold about you and get a copy of it;",
-            "have incorrect data corrected;",
-            "have data deleted when we no longer need it or have no legal basis to keep it;",
-            "have processing restricted in certain cases;",
-            "receive data you gave us in a commonly used format (data portability);",
-            "object to processing based on our legitimate interests."
-          ],
-          "Write to {info}. We reply within one month. If you're not satisfied with our answer, you can complain to Persónuvernd, the Icelandic Data Protection Authority (www.personuvernd.is)."
+          "You can ask to see, correct or delete the personal data we hold about you by writing to {info}. If you have any concerns, please contact us first. You also have the right to complain to Persónuvernd (www.personuvernd.is)."
         ]
       },
       {
