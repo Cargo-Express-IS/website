@@ -132,6 +132,12 @@
       "phone": "+354 527 0222"
     },
     {
+      "initials": "BS",
+      "name": "Bartlomiej Jakub Szlapa",
+      "role": "weekend",
+      "phone": "+354 865 5615"
+    },
+    {
       "initials": "FA",
       "name_key": "finance_name",
       "role": "finance",

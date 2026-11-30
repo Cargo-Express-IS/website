@@ -241,7 +241,7 @@
             <div class="person__body">
               <p class="person__name">{{ t.team[m.name_key] if 'name_key' in m else m.name }}</p>
               <p class="person__role">{{ t.team.roles[m.role] }}</p>
-              <a href="mailto:{{ m.email }}">{{ m.email }}</a>
+              {% if m.get('email') %}<a href="mailto:{{ m.email }}">{{ m.email }}</a>{% endif %}
               <p class="person__phone"><a href="tel:{{ m.phone|replace(' ', '') }}">{{ m.phone }}</a></p>
             </div>
           </li>

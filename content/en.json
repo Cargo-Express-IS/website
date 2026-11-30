@@ -190,7 +190,8 @@
       "revenue": "CFO",
       "sales": "Sales Manager",
       "reservations": "Reservation Manager",
-      "finance": "Invoices and statements"
+      "finance": "Invoices and statements",
+      "weekend": "Weekend Manager"
     }
   },
   "footer": {
