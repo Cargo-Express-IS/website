@@ -19,6 +19,7 @@
     "representation": "robert@cargoexpress.is"
   },
   "linkedin": "https://www.linkedin.com/company/cargo-express/",
+  "portal_url": "https://portal.cargoexpress.is",
   "airlines": [
     {
       "key": "dhl",

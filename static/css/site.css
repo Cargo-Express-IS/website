@@ -112,6 +112,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .topbar__aog strong { color: var(--white); }
 .topbar__aog a { text-decoration: none; }
 .topbar__right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+.topbar__login { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid #5A7598; border-radius: 999px; text-decoration: none; font-weight: 600; }
+.topbar__login:hover { border-color: var(--white); }
 .langswitch { display: flex; border: 1px solid #3A5272; border-radius: 6px; overflow: hidden; }
 .langswitch__item { padding: 2px 10px; text-decoration: none; }
 .langswitch__item.is-active { background: var(--yellow); color: var(--navy-deep); font-weight: 600; }

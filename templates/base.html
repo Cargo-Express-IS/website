@@ -65,6 +65,7 @@
       <div class="topbar__right">
         <a href="mailto:{{ site.emails.export }}">{{ site.emails.export }}</a>
         <a href="tel:{{ site.phone_href }}">{{ site.phone }}</a>
+        <a class="topbar__login" href="{{ site.portal_url }}"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>{{ t.nav.portal }}</a>
         <nav class="langswitch" aria-label="{{ t.a11y.lang }}">
           {% for l in ['is', 'en'] %}
             {% if l == lang %}
@@ -124,6 +125,7 @@
           <li><a href="{{ home }}#track">{{ t.track.title }}</a></li>
           <li><a href="{{ home }}#quote">{{ t.nav.quote }}</a></li>
           <li><a href="{{ home }}#airlines">{{ t.nav.airlines }}</a></li>
+          <li><a href="{{ site.portal_url }}">{{ t.nav.portal }}</a></li>
           <li><a href="{{ t.paths.privacy }}">{{ t.footer.privacy }}</a></li>
           <li><a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn <span class="sr-only">{{ t.a11y.new_tab }}</span></a></li>
         </ul>
