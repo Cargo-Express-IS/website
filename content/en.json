@@ -66,7 +66,6 @@
   },
   "services": {
     "title": "What we handle",
-    "intro": "Export out of KEF only.",
     "items": [
       {
         "icon": "fish",
