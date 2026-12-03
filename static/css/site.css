@@ -323,6 +323,13 @@ textarea.input { resize: vertical; min-height: 96px; }
 .feature__cta { flex: 0 1 auto; max-width: 100%; text-align: center; }
 @media (max-width: 520px) { .feature { padding: 22px 20px; } }
 /* In the hero, above the track box: lighter panel so it stands out from the navy background. */
-.feature--hero { margin-top: 0; margin-bottom: 0; background: var(--navy-panel); border: 1px solid rgba(242, 194, 48, 0.35); }
+.feature--hero {
+  margin-top: 0; margin-bottom: 0;
+  background: linear-gradient(135deg, #1E4A7E 0%, #163A66 100%);
+  border-left: 6px solid var(--yellow);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30);
+}
+.feature--hero .feature__text { color: #DCE5F0; }
+.feature--hero .feature__icon { background: var(--yellow); color: var(--navy-deep); }
 .hero:has(.feature--hero) .hero__inner { padding-bottom: 40px; }
 .hero:has(.feature--hero) { padding-bottom: 88px; }
