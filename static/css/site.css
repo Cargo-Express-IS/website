@@ -322,3 +322,7 @@ textarea.input { resize: vertical; min-height: 96px; }
 .feature__text { margin-top: 8px; color: var(--on-navy); max-width: 760px; }
 .feature__cta { flex: 0 1 auto; max-width: 100%; text-align: center; }
 @media (max-width: 520px) { .feature { padding: 22px 20px; } }
+/* In the hero, above the track box: lighter panel so it stands out from the navy background. */
+.feature--hero { margin-top: 0; margin-bottom: 0; background: var(--navy-panel); border: 1px solid rgba(242, 194, 48, 0.35); }
+.hero:has(.feature--hero) .hero__inner { padding-bottom: 40px; }
+.hero:has(.feature--hero) { padding-bottom: 88px; }

@@ -20,6 +20,18 @@
           <p class="hero__mapnote">{{ t.hero.map_note }} <a href="#quote">{{ t.hero.map_note_link }}</a></p>
         </div>
       </div>
+      {# Promo panel: an "ad window" whose text (content/*.json, "dhl") is changed from time to time. #}
+      <div class="wrap">
+        <div class="feature feature--hero" aria-labelledby="dhl-title">
+          <div class="feature__icon">{{ icon('plane', 30) }}</div>
+          <div class="feature__body">
+            <p class="eyebrow">{{ t.dhl.eyebrow }}</p>
+            <h3 class="feature__title" id="dhl-title">{{ t.dhl.title }}</h3>
+            <p class="feature__text">{{ t.dhl.text }}</p>
+          </div>
+          <a class="btn btn--primary feature__cta" href="#quote">{{ t.dhl.cta }}</a>
+        </div>
+      </div>
     </section>
 
     <!-- Track & trace -->
@@ -111,15 +123,6 @@
           </li>
           {% endfor %}
         </ul>
-        <div class="feature" aria-labelledby="dhl-title">
-          <div class="feature__icon">{{ icon('plane', 30) }}</div>
-          <div class="feature__body">
-            <p class="eyebrow">{{ t.dhl.eyebrow }}</p>
-            <h3 class="feature__title" id="dhl-title">{{ t.dhl.title }}</h3>
-            <p class="feature__text">{{ t.dhl.text }}</p>
-          </div>
-          <a class="btn btn--primary feature__cta" href="#quote">{{ t.dhl.cta }}</a>
-        </div>
         <div class="note">
           {{ icon('pin') }}
           <strong>{{ t.network.kef_title }}</strong>

@@ -101,7 +101,12 @@
       {
         "icon": "customs",
         "title": "Customs clearance",
-        "text": "Clearance for incoming shipments, delivery and POD notification."
+        "text": "Clearance for incoming shipments, delivery and POD notification. We also handle export declarations."
+      },
+      {
+        "icon": "truck",
+        "title": "Domestic trucking",
+        "text": "Domestic trucking for export and import shipments."
       },
       {
         "icon": "ddp",

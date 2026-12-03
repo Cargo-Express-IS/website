@@ -101,7 +101,12 @@
       {
         "icon": "customs",
         "title": "Tollafgreiðsla",
-        "text": "Tollafgreiðsla innflutningssendinga, afhending og staðfesting á móttöku (POD)."
+        "text": "Tollafgreiðsla innflutningssendinga, afhending og staðfesting á móttöku (POD). Við gerum einnig útflutningsskýrslur."
+      },
+      {
+        "icon": "truck",
+        "title": "Akstursþjónusta innanlands",
+        "text": "Akstur innanlands fyrir útflutning og innflutning."
       },
       {
         "icon": "ddp",
