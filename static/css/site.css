@@ -187,6 +187,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .pill:hover { border-color: var(--navy); }
 .pill .icon { width: 14px; height: 14px; opacity: 0.6; }
+/* Airline links in the track box: even rows (3 + 3, or 2 + 2 + 2 on narrow screens). */
+.track__links .pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.track__links .pill { display: flex; width: 100%; justify-content: center; }
+@media (max-width: 420px) { .track__links .pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .track { padding: 22px 20px; } }
 
 /* ---------- Inputs ---------- */

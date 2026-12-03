@@ -38,20 +38,20 @@
       "tracking_url": "https://cargo.finnair.com/api/offerandorder/#/home/find-offer"
     },
     {
-      "key": "airbaltic",
-      "name": "airBaltic",
-      "hub": "RIX",
-      "tag": "year_round",
-      "awb_prefix": "657",
-      "tracking_url": "https://www.airbaltic.com/en/cargo/online-services"
-    },
-    {
       "key": "united",
       "name": "United",
       "hub": "ORD",
       "tag": "seasonal",
       "awb_prefix": "016",
       "tracking_url": "https://www.unitedcargo.com/en/us/track/"
+    },
+    {
+      "key": "airbaltic",
+      "name": "airBaltic",
+      "hub": "RIX",
+      "tag": "year_round",
+      "awb_prefix": "657",
+      "tracking_url": "https://www.airbaltic.com/en/cargo/online-services"
     },
     {
       "key": "aircanada",
