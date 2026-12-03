@@ -85,7 +85,7 @@
         </div>
         <ul class="cards">
           {% for s in t.services["items"] %}
-          <li class="card">
+          <li class="card{% if s.get('wide') %} card--wide{% endif %}">
             <div class="card__icon">{{ icon(s.icon) }}</div>
             <h3>{{ s.title }}</h3>
             {% if s.get('badge') %}<p class="card__badge">{{ s.badge }}</p>{% endif %}
