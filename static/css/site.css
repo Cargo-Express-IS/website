@@ -154,6 +154,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- Hero ---------- */
 .hero { background: var(--navy); color: var(--white); }
+/* Soft edge: the navy fades into the page background behind the track box, instead of a hard line. */
+.hero:has(.feature--hero) {
+  background: linear-gradient(180deg, var(--navy) 0, var(--navy) calc(100% - 190px), #1D4570 calc(100% - 110px), #8FA9C6 calc(100% - 45px), var(--bg) 100%);
+}
 .hero__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-block: 72px 100px; }
 .hero__text { flex: 1 1 460px; min-width: 0; }
 .hero__art { flex: 1 1 400px; min-width: 0; }
