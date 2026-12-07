@@ -30,6 +30,7 @@
     <path d="M250 80 Q 165 100 105 186"/>
     <path d="M250 80 Q 195 105 162 166"/>
     <path d="M250 80 Q 170 125 130 232"/>
+    <path d="M250 80 Q 155 135 95 272"/>
     <path d="M250 80 Q 320 110 355 190"/>
     <path d="M250 80 Q 340 62 390 110"/>
     <path d="M250 80 Q 380 48 480 90"/>
@@ -51,6 +52,7 @@
       <circle cx="460" cy="140" r="5"/><text x="470" y="144">RIX</text>
       <circle cx="162" cy="166" r="5"/><text x="168" y="160">YUL</text>
       <circle cx="130" cy="232" r="5"/><text x="96" y="236">EWR</text>
+      <circle cx="95" cy="272" r="5"/><text x="64" y="292">IAD</text>
     </g>
 
     <!-- onward destinations -->
