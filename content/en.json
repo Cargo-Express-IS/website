@@ -4,9 +4,9 @@
   "lang_name": "English",
   "other_lang_label": "Íslenska",
   "paths": {
-    "home": "/en/",
-    "thanks": "/en/thanks/",
-    "privacy": "/en/privacy/"
+    "home": "/",
+    "thanks": "/thanks/",
+    "privacy": "/privacy/"
   },
   "meta": {
     "home_title": "Cargo Express | Air cargo from Iceland",
@@ -326,5 +326,9 @@
     "title": "Boeing 767F with DHL out of KEF",
     "text": "We operate with DHL on a Boeing 767F widebody freighter from Keflavík. Its main deck takes larger and heavier shipments than passenger aircraft can, with onward connections through DHL's East Midlands hub to destinations such as Shanghai (PVG), New York (JFK), Newark (EWR), Montréal (YUL), Brussels (BRU), Dublin (DUB), Madrid (MAD) and Dubai (DWC).",
     "cta": "Ask about main-deck space"
+  },
+  "xmas": {
+    "big": "Merry Christmas",
+    "sub": "& a Happy New Year"
   }
 }

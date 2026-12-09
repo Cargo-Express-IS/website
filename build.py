@@ -29,7 +29,7 @@ STATIC = ROOT / "static"
 DIST = ROOT / "dist"
 
 PAGES = ["home", "thanks", "privacy"]  # rendered once per language
-LANGS = ["is", "en"]                   # first one is the main language
+LANGS = ["en", "is"]                   # first one is the main language (English at /, COO 8 Dec 2026)
 
 PLACEHOLDER = re.compile(r"\[[A-ZÁÐÉÍÓÚÝÞÆÖ0-9][A-ZÁÐÉÍÓÚÝÞÆÖ0-9 /:–\-,.()]{2,}[^\]\n]*\]")
 
@@ -100,9 +100,9 @@ def main():
             dest.write_text(html, encoding="utf-8")
 
     # 404 page (both languages on one page)
-    t = strings[LANGS[0]]
+    t = strings["is"]
     html = env.get_template("404.html").render(
-        site=site, t=t, t_en=strings["en"], lang=LANGS[0], page="notfound",
+        site=site, t=t, t_en=strings["en"], lang="is", page="notfound",
         production=production, assets=assets, prefixes=prefixes,
         url=site["base_url"] + "/404", alternates={}, other_lang="en",
         other_url=strings["en"]["paths"]["home"], fill=lambda s: fill(s, site),

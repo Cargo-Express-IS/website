@@ -4,9 +4,9 @@
   "lang_name": "Íslenska",
   "other_lang_label": "English",
   "paths": {
-    "home": "/",
-    "thanks": "/takk/",
-    "privacy": "/personuvernd/"
+    "home": "/is/",
+    "thanks": "/is/takk/",
+    "privacy": "/is/personuvernd/"
   },
   "meta": {
     "home_title": "Cargo Express | Flugfrakt frá Íslandi",
@@ -326,5 +326,9 @@
     "title": "Boeing 767F með DHL frá KEF",
     "text": "Við vinnum með DHL á Boeing 767F fraktvél frá Keflavík. Í fraktvélinni kemst stærri og þyngri frakt en í farþegavélum, og frá miðstöð DHL í East Midlands eru tengingar til áfangastaða eins og Sjanghæ (PVG), New York (JFK), Newark (EWR), Montréal (YUL), Brussel (BRU), Dyflinn (DUB), Madríd (MAD) og Dúbaí (DWC).",
     "cta": "Spyrjast fyrir um pláss í fraktvélinni"
+  },
+  "xmas": {
+    "big": "Gleðileg jól",
+    "sub": "og farsælt komandi ár"
   }
 }

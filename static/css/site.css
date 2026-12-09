@@ -121,7 +121,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Header ---------- */
 .header { background: var(--white); border-bottom: 1px solid var(--line); }
 .header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 14px; }
-.header__logo img { height: 52px; width: auto; }
+.header__logo img { height: 60px; width: auto; }
 .mainnav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: 15px; font-weight: 500; }
 .mainnav a { color: #1C2B3D; text-decoration: none; padding-block: 6px; }
 .mainnav a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
@@ -137,7 +137,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .mainnav::-webkit-scrollbar { display: none; }
   .mainnav a { white-space: nowrap; }
 }
-@media (max-width: 960px) { .header__logo img { height: 42px; } }
+@media (max-width: 960px) { .header__logo img { height: 48px; } }
 @media (max-width: 520px) {
   .header__cta { padding: 10px 14px; font-size: 14px; }
   .topbar__right a[href^="mailto"] { display: none; }
@@ -344,3 +344,28 @@ textarea.input { resize: vertical; min-height: 96px; }
 .feature--hero .feature__icon { background: var(--yellow); color: var(--navy-deep); }
 .hero:has(.feature--hero) .hero__inner { padding-bottom: 40px; }
 .hero:has(.feature--hero) { padding-bottom: 88px; }
+
+/* ---------- Design update 9 Dec 2026 (COO) ---------- */
+/* Logo: vector logo, a little larger, presses in on hover like a button. */
+.header__logo { display: inline-block; }
+.header__logo img { transition: transform .15s ease, filter .15s ease; filter: drop-shadow(0 3px 3px rgba(17, 93, 153, 0.22)); }
+.header__logo:hover img, .header__logo:focus-visible img { transform: translateY(2px) scale(0.97); filter: drop-shadow(0 1px 1px rgba(17, 93, 153, 0.18)) brightness(0.96); }
+.header__logo:active img { transform: translateY(3px) scale(0.95); filter: brightness(0.92); }
+@media (prefers-reduced-motion: reduce) { .header__logo img { transition: none; } }
+
+/* Sales-team section and footer in the dark logo blue. */
+#airlines { background: #0B3F6B; }
+#airlines .reps__text p.lead, #airlines .rep span { color: #E3EEF8; }
+#airlines .rep { border-color: rgba(255, 255, 255, 0.3); background: rgba(7, 26, 48, 0.15); }
+.footer { background: #0B3F6B; }
+
+/* Christmas greeting strip above the top bar (December only, see base.html). */
+.xmas { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FA 100%); border-bottom: 1px solid #E1EBF5; color: #16263D; }
+.xmas[hidden] { display: none; }
+.xmas__in { position: relative; z-index: 1; margin: 0; display: flex; align-items: baseline; justify-content: center; gap: 4px 14px; flex-wrap: wrap; padding: 12px 20px; text-align: center; font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
+.xmas__big { font-size: 28px; font-weight: 500; line-height: 1; }
+.xmas__sub { font-size: 19px; font-style: italic; color: #2F6FB0; }
+.xmas__art { position: absolute; top: 0; height: 100%; width: 300px; }
+.xmas__art--l { left: 0; }
+.xmas__art--r { right: 0; }
+@media (max-width: 900px) { .xmas__art { display: none; } }

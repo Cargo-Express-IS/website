@@ -2,6 +2,11 @@
 /services        /#services   301
 /services/       /#services   301
 
-# Short English/Icelandic aliases
-/is              /            301
-/is/*            /:splat      301
+# English is the main language at / since 8 Dec 2026; Icelandic moved to /is/.
+# Old addresses keep working:
+/en              /                    301
+/en/*            /:splat              301
+/takk            /is/takk/            301
+/takk/           /is/takk/            301
+/personuvernd    /is/personuvernd/    301
+/personuvernd/   /is/personuvernd/    301
