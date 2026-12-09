@@ -52,32 +52,16 @@
 <body>
   <a class="skip" href="#main">{{ t.a11y.skip }}</a>
 
+  {# The top bar now only appears if content/site.json gets an AOG phone; login and language moved into the header (COO, 9 Dec 2026). #}
+  {% if site.aog_phone %}
   <div class="topbar">
     <div class="wrap topbar__inner">
-      {# The AOG line only shows once content/site.json has an aog_phone. #}
-      {% if site.aog_phone %}
       <p class="topbar__aog">{{ t.topbar.aog }}
         <a href="tel:{{ site.aog_phone_href or site.aog_phone|replace(' ', '') }}"><strong>{{ site.aog_phone }}</strong></a>
       </p>
-      {% else %}
-      <span></span>
-      {% endif %}
-      <div class="topbar__right">
-        <a href="mailto:{{ site.emails.export }}">{{ site.emails.export }}</a>
-        <a href="tel:{{ site.phone_href }}">{{ site.phone }}</a>
-        <a class="topbar__login" href="{{ site.portal_url }}"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>{{ t.nav.portal }}</a>
-        <nav class="langswitch" aria-label="{{ t.a11y.lang }}">
-          {% for l in ['is', 'en'] %}
-            {% if l == lang %}
-            <span class="langswitch__item is-active" aria-current="true">{{ l|upper }}</span>
-            {% else %}
-            <a class="langswitch__item" href="{{ other_url }}" hreflang="{{ l }}" lang="{{ l }}">{{ l|upper }}</a>
-            {% endif %}
-          {% endfor %}
-        </nav>
-      </div>
     </div>
   </div>
+  {% endif %}
 
   <header class="header">
     <div class="wrap header__inner">
@@ -92,7 +76,19 @@
         <a href="{{ home }}#team">{{ t.nav.team }}</a>
         <a href="{{ home }}#contact">{{ t.nav.contact }}</a>
       </nav>
-      <a class="btn btn--primary header__cta" href="{{ home }}#quote">{{ t.nav.quote }}</a>
+      <div class="header__tools">
+        <a class="header__login" href="{{ site.portal_url }}"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="header__login-text">{{ t.nav.portal }}</span></a>
+        <nav class="langswitch" aria-label="{{ t.a11y.lang }}">
+          {% for l in ['is', 'en'] %}
+            {% if l == lang %}
+            <span class="langswitch__item is-active" aria-current="true">{{ l|upper }}</span>
+            {% else %}
+            <a class="langswitch__item" href="{{ other_url }}" hreflang="{{ l }}" lang="{{ l }}">{{ l|upper }}</a>
+            {% endif %}
+          {% endfor %}
+        </nav>
+        <a class="btn btn--primary header__cta" href="{{ home }}#quote">{{ t.nav.quote }}</a>
+      </div>
     </div>
   </header>
 
