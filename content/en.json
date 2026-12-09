@@ -328,7 +328,9 @@
     "cta": "Ask about main-deck space"
   },
   "xmas": {
+    "eyebrow": "Christmas 2026",
     "big": "Merry Christmas",
-    "sub": "& a Happy New Year"
+    "sub": "& a Happy New Year",
+    "other": "Gleðileg jól og farsælt komandi ár"
   }
 }

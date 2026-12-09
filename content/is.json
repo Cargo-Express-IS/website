@@ -328,7 +328,9 @@
     "cta": "Spyrjast fyrir um pláss í fraktvélinni"
   },
   "xmas": {
+    "eyebrow": "Jól 2026",
     "big": "Gleðileg jól",
-    "sub": "og farsælt komandi ár"
+    "sub": "og farsælt komandi ár",
+    "other": "Merry Christmas & a Happy New Year"
   }
 }

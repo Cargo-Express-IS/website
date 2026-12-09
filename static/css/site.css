@@ -359,16 +359,33 @@ textarea.input { resize: vertical; min-height: 96px; }
 #airlines .rep { border-color: rgba(255, 255, 255, 0.3); background: rgba(7, 26, 48, 0.15); }
 .footer { background: #0B3F6B; }
 
-/* Christmas greeting strip above the top bar (December only, see base.html). */
+/* Christmas card in the top section (December only, see home.html). */
 /* Same serif as the Christmas card, hosted here so visitors' browsers don't contact Google. */
 @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/cormorant-garamond-500-latin.woff2") format("woff2"); }
 @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/cormorant-garamond-400italic-latin.woff2") format("woff2"); }
-.xmas { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FA 100%); border-bottom: 1px solid #E1EBF5; color: #16263D; }
+.xmas { position: relative; overflow: hidden; margin-bottom: 20px; border-radius: 14px; background: #FFFFFF; color: #16263D; border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(11, 35, 64, 0.14); min-height: 170px; }
 .xmas[hidden] { display: none; }
-.xmas__in { position: relative; z-index: 1; margin: 0; display: flex; align-items: baseline; justify-content: center; gap: 4px 14px; flex-wrap: wrap; padding: 10px 20px; text-align: center; font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
-.xmas__big { font-size: 34px; font-weight: 500; line-height: 1; }
-.xmas__sub { font-size: 23px; font-style: italic; font-weight: 400; color: #2F6FB0; }
-.xmas__art { position: absolute; top: 0; height: 100%; width: 300px; }
-.xmas__art--l { left: 0; }
-.xmas__art--r { right: 0; }
-@media (max-width: 900px) { .xmas__art { display: none; } }
+.xmas__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xmas__in { position: relative; padding: 26px 32px; max-width: 620px; font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
+.xmas__in p { margin: 0; }
+.xmas__eyebrow { font-size: 13px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #2F6FB0; }
+.xmas__big { margin-top: 6px !important; font-size: clamp(42px, 6vw, 64px); font-weight: 500; line-height: 1; }
+.xmas__sub { margin-top: 6px !important; font-size: 26px; font-style: italic; font-weight: 400; color: #2F6FB0; }
+.xmas__other { margin-top: 10px !important; font-size: 17px; font-style: italic; font-weight: 400; color: #3D5876; }
+@media (max-width: 560px) { .xmas__in { padding: 22px 20px; } .xmas__art { opacity: 0.6; } }
+
+/* Top section white like the rest of the page (COO, 9 Dec 2026); the map and the promo panel stay dark as cards. */
+.hero, .hero:has(.feature--hero) { background: var(--white); color: var(--ink); border-bottom: 1px solid var(--line); }
+.hero .eyebrow { color: #8A6A00; }
+.hero .feature--hero .eyebrow { color: var(--yellow); }
+.hero h1 { color: var(--navy); }
+.hero__lede { color: var(--muted); }
+.hero .btn--outline-light { border-color: var(--line-strong); color: var(--navy); }
+.hero .btn--outline-light:hover { border-color: var(--navy); color: var(--navy); }
+.hero__legend { color: var(--muted); }
+.hero__mapnote { color: var(--ink-2); }
+.hero__mapnote a { color: var(--navy); text-decoration: underline; }
+.hero__mapnote a:hover { color: var(--navy); }
+.map { border-radius: 16px; box-shadow: 0 12px 30px rgba(11, 35, 64, 0.18); }
+.feature--hero { box-shadow: 0 12px 30px rgba(11, 35, 64, 0.18); }
+.track { box-shadow: 0 10px 30px rgba(11, 35, 64, 0.10); border: 1px solid var(--line); }
