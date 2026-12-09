@@ -360,11 +360,14 @@ textarea.input { resize: vertical; min-height: 96px; }
 .footer { background: #0B3F6B; }
 
 /* Christmas greeting strip above the top bar (December only, see base.html). */
+/* Same serif as the Christmas card, hosted here so visitors' browsers don't contact Google. */
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/cormorant-garamond-500-latin.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/cormorant-garamond-400italic-latin.woff2") format("woff2"); }
 .xmas { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #EEF4FA 100%); border-bottom: 1px solid #E1EBF5; color: #16263D; }
 .xmas[hidden] { display: none; }
-.xmas__in { position: relative; z-index: 1; margin: 0; display: flex; align-items: baseline; justify-content: center; gap: 4px 14px; flex-wrap: wrap; padding: 12px 20px; text-align: center; font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
-.xmas__big { font-size: 28px; font-weight: 500; line-height: 1; }
-.xmas__sub { font-size: 19px; font-style: italic; color: #2F6FB0; }
+.xmas__in { position: relative; z-index: 1; margin: 0; display: flex; align-items: baseline; justify-content: center; gap: 4px 14px; flex-wrap: wrap; padding: 10px 20px; text-align: center; font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; }
+.xmas__big { font-size: 34px; font-weight: 500; line-height: 1; }
+.xmas__sub { font-size: 23px; font-style: italic; font-weight: 400; color: #2F6FB0; }
 .xmas__art { position: absolute; top: 0; height: 100%; width: 300px; }
 .xmas__art--l { left: 0; }
 .xmas__art--r { right: 0; }
