@@ -406,3 +406,8 @@ textarea.input { resize: vertical; min-height: 96px; }
 @media (max-width: 420px) { .header__logo img { height: 40px; } }
 /* Phones: logo, login and language on one row; the hero has the same quote button right below. */
 @media (max-width: 520px) { .header .header__cta { display: none; } }
+/* When the menu and the buttons don't fit on one row (Icelandic labels are longer), the menu
+   moves to its own row under the logo instead of the buttons wrapping. Set by the script in base.html. */
+.mainnav { gap: 4px 22px; }
+.header--stacked .header__inner { row-gap: 6px; }
+.header--stacked .mainnav { order: 3; width: 100%; }

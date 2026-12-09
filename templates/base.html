@@ -91,6 +91,18 @@
       </div>
     </div>
   </header>
+  <script>
+  (function () {
+    var h = document.querySelector('.header'), logo = h.querySelector('.header__logo'), tools = h.querySelector('.header__tools');
+    function fit() {
+      h.classList.remove('header--stacked');
+      if (tools.getBoundingClientRect().top >= logo.getBoundingClientRect().bottom - 4) h.classList.add('header--stacked');
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+  })();
+  </script>
 
   <main id="main">
 {% block content %}{% endblock %}
