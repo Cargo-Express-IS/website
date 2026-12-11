@@ -411,3 +411,14 @@ textarea.input { resize: vertical; min-height: 96px; }
 .mainnav { gap: 4px 22px; }
 .header--stacked .header__inner { row-gap: 6px; }
 .header--stacked .mainnav { order: 3; width: 100%; }
+
+/* Header follows when scrolling and gets slimmer (COO, 11 Dec 2026). is-scrolled is set by the script in base.html. */
+html { scroll-padding-top: 120px; }
+.header { position: sticky; top: 0; z-index: 40; transition: box-shadow .2s ease; }
+.header.is-scrolled { box-shadow: 0 6px 20px rgba(11, 35, 64, 0.10); }
+.header__inner, .header__logo img { transition: padding .2s ease, height .2s ease; }
+.header.is-scrolled .header__inner { padding-block: 6px; }
+.header.is-scrolled .header__logo img { height: 42px; }
+.header.is-scrolled .header__cta { min-height: 38px; padding-block: 7px; }
+@media (max-width: 960px) { .header.is-scrolled .header__logo img { height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .header, .header__inner, .header__logo img { transition: none; } }

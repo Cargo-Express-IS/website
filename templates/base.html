@@ -101,6 +101,9 @@
     fit();
     window.addEventListener('resize', fit);
     if (document.fonts) document.fonts.ready.then(fit);
+    function scrolled() { h.classList.toggle('is-scrolled', window.scrollY > 40); }
+    scrolled();
+    window.addEventListener('scroll', scrolled, { passive: true });
   })();
   </script>
 
