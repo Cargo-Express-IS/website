@@ -202,6 +202,9 @@
       "reservations": "Bókunarstjóri",
       "finance": "Reikningar og hreyfingalistar",
       "weekend": "Vaktstjóri um helgar"
+    },
+    "status": {
+      "leave": "í fæðingarorlofi"
     }
   },
   "footer": {

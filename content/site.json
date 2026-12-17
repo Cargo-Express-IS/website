@@ -89,48 +89,48 @@
       "value": "6"
     }
   ],
+  "_team_photos_note": "Staff photos: \"bw\" (black and white) or \"colour\". Files in static/img/team/<photo>-bw.jpg / -colour.jpg.",
+  "team_photos": "bw",
   "team": [
     {
       "initials": "RT",
       "name": "Róbert Tómasson",
       "role": "ceo",
       "email": "robert@cargoexpress.is",
-      "phone": "+354 527 0223"
+      "phone": "+354 527 0223",
+      "photo": "robert-tomasson"
     },
     {
       "initials": "RB",
       "name": "Róbert Bergmann Róbertsson",
       "role": "coo",
       "email": "robertb@cargoexpress.is",
-      "phone": "+354 527 0224"
+      "phone": "+354 527 0224",
+      "photo": "robert-bergmann"
     },
     {
       "initials": "SG",
       "name": "Sóley Gústafsdóttir",
       "role": "revenue",
       "email": "soley@cargoexpress.is",
-      "phone": "+354 527 0226"
+      "phone": "+354 527 0226",
+      "photo": "soley"
     },
     {
       "initials": "AG",
       "name": "Andri Ragnars Guðjohnsen",
       "role": "sales",
       "email": "andri@cargoexpress.is",
-      "phone": "+354 527 0225"
+      "phone": "+354 527 0225",
+      "photo": "andri"
     },
     {
       "initials": "HR",
       "name": "Halldóra Ósk Reynisdóttir",
       "role": "reservations",
       "email": "halldora@cargoexpress.is",
-      "phone": "+354 527 0228"
-    },
-    {
-      "initials": "EK",
-      "name": "Erla Björk Kristjánsdóttir",
-      "role": "reservations",
-      "email": "erla@cargoexpress.is",
-      "phone": "+354 527 0222"
+      "phone": "+354 527 0228",
+      "photo": "halldora"
     },
     {
       "initials": "BS",
@@ -140,11 +140,12 @@
       "phone": "+354 865 5615"
     },
     {
-      "initials": "FA",
-      "name_key": "finance_name",
-      "role": "finance",
-      "email": "finance@cargoexpress.is",
-      "phone": "+354 527 0222"
+      "initials": "EK",
+      "name": "Erla Björk Kristjánsdóttir",
+      "role": "reservations",
+      "email": "erla@cargoexpress.is",
+      "phone": "+354 527 0222",
+      "status": "leave"
     }
   ]
 }

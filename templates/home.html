@@ -249,16 +249,28 @@
         <div class="section-head">
           <h2 class="h2" id="team-title">{{ t.team.title }}</h2>
         </div>
-        <ul class="team">
-          {% for m in site.team %}
-          <li class="person">
-            <span class="person__avatar" aria-hidden="true">{{ m.initials }}</span>
+        {# Staff with a photo first (large cards), then the others as compact cards in their own row. #}
+        {% macro person_body(m) %}
             <div class="person__body">
               <p class="person__name">{{ t.team[m.name_key] if 'name_key' in m else m.name }}</p>
-              <p class="person__role">{{ t.team.roles[m.role] }}</p>
+              <p class="person__role">{{ t.team.roles[m.role] }}{% if m.get('status') %} <span class="person__status">({{ t.team.status[m.status] }})</span>{% endif %}</p>
               {% if m.get('email') %}<a href="mailto:{{ m.email }}">{{ m.email }}</a>{% endif %}
               <p class="person__phone"><a href="tel:{{ m.phone|replace(' ', '') }}">{{ m.phone }}</a></p>
             </div>
+        {% endmacro %}
+        <ul class="team team--photos">
+          {% for m in site.team if m.get('photo') %}
+          <li class="person person--card">
+            <img class="person__photo" src="/img/team/{{ m.photo }}-{{ site.team_photos }}.jpg" alt="" width="600" height="600" loading="lazy">
+            {{ person_body(m) }}
+          </li>
+          {% endfor %}
+        </ul>
+        <ul class="team team--others">
+          {% for m in site.team if not m.get('photo') %}
+          <li class="person">
+            <span class="person__avatar" aria-hidden="true">{{ m.initials }}</span>
+            {{ person_body(m) }}
           </li>
           {% endfor %}
         </ul>

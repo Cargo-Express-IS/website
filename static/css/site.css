@@ -422,3 +422,19 @@ html { scroll-padding-top: 120px; }
 .header.is-scrolled .header__cta { min-height: 38px; padding-block: 7px; }
 @media (max-width: 960px) { .header.is-scrolled .header__logo img { height: 36px; } }
 @media (prefers-reduced-motion: reduce) { .header, .header__inner, .header__logo img { transition: none; } }
+
+/* Team: photo cards (5 across on desktop), then staff without a photo as compact cards (Dec 2026). */
+.team--photos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.team--others { margin-top: 18px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
+.person--card { flex-direction: column; gap: 0; padding: 0; overflow: hidden; }
+.person__photo { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: #E9ECF0; }
+.person--card .person__body { padding: 14px 16px 16px; }
+@media (max-width: 1100px) { .team--photos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .team--photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .person--card .person__body { padding: 12px; } }
+@media (max-width: 560px) {
+  .team--photos { grid-template-columns: 1fr; gap: 12px; }
+  .person--card { flex-direction: row; align-items: center; gap: 14px; padding: 12px; }
+  .person--card .person__photo { flex: 0 0 88px; width: 88px; border-radius: 10px; }
+  .person--card .person__body { padding: 0; }
+}
+.person__status { white-space: nowrap; }
