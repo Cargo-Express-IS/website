@@ -119,17 +119,17 @@
       "phone": "+354 527 0225"
     },
     {
-      "initials": "EK",
-      "name": "Erla Björk Kristjánsdóttir",
-      "role": "reservations",
-      "email": "erla@cargoexpress.is",
-      "phone": "+354 527 0227"
-    },
-    {
       "initials": "HR",
       "name": "Halldóra Ósk Reynisdóttir",
       "role": "reservations",
       "email": "halldora@cargoexpress.is",
+      "phone": "+354 527 0228"
+    },
+    {
+      "initials": "EK",
+      "name": "Erla Björk Kristjánsdóttir",
+      "role": "reservations",
+      "email": "erla@cargoexpress.is",
       "phone": "+354 527 0222"
     },
     {
