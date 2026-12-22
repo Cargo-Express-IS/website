@@ -235,7 +235,7 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "updated": "Last updated: 25 November 2026",
+    "updated": "Last updated: 22 December 2026",
     "sections": [
       {
         "h": "Who we are",
@@ -280,7 +280,7 @@
           "Only as needed for the purposes above:",
           [
             "Airlines, handling agents, customs authorities and overseas agents, to carry out a shipment.",
-            "Service providers who process data on our behalf under data processing agreements: our website host (Netlify), email and office software (Microsoft 365) and our IT service provider (Wise lausnir ehf.).",
+            "Service providers who process data on our behalf under data processing agreements: our website host (Netlify), cookie-free visitor statistics (Cloudflare), email and office software (Microsoft 365) and our IT service provider (Wise lausnir ehf.).",
             "Public authorities, when the law requires it."
           ],
           "When a shipment goes to a country outside the European Economic Area (EEA), the details needed to deliver it are shared with the airline and agents there, as this is necessary to carry out the contract. Where a service provider processes data outside the EEA, we make sure appropriate safeguards are in place, such as an adequacy decision of the European Commission or its standard contractual clauses."
@@ -300,7 +300,7 @@
       {
         "h": "Cookies",
         "p": [
-          "This website doesn't use cookies for tracking or advertising. If we add visitor statistics in the future, we will use a tool that doesn't use cookies or identify individual visitors, and update this policy."
+          "This website uses no cookies, for tracking, advertising or anything else. To see how many people visit the site and which pages they view, we use Cloudflare Web Analytics. It uses no cookies, doesn't store IP addresses and doesn't identify individual visitors; we only see totals."
         ]
       },
       {

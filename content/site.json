@@ -153,5 +153,7 @@
     "fish": "salmon",
     "pharma": "a350-loading",
     "projects": "forklifts"
-  }
+  },
+  "_analytics_note": "Cloudflare Web Analytics (COO, 22 Dec 2026): cookie-free visitor counts. The token is the public site token from Cloudflare (dash.cloudflare.com > Web Analytics > the site > Manage site > JS snippet), not a secret. The snippet is only added to the production build, so local previews and deploy previews are not counted. Empty = off.",
+  "cloudflare_analytics_token": "51f1878484f94f879f5c652fa9cf335d"
 }

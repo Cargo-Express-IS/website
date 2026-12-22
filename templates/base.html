@@ -145,5 +145,9 @@
     <div class="wrap footer__bottom">© {{ year }} {{ site.company }} · kt. {{ site.kennitala }}{% if site.get('service_photos') %} · {{ t.footer.photo_credit }}{% endif %}</div>
   </footer>
 {% block scripts %}{% endblock %}
+{% if production and site.get('cloudflare_analytics_token') %}
+  <!-- Cloudflare Web Analytics: no cookies, no personal data (see the privacy page) -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.cloudflare_analytics_token }}"}'></script>
+{% endif %}
 </body>
 </html>

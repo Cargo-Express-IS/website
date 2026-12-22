@@ -235,7 +235,7 @@
   },
   "privacy": {
     "title": "Persónuverndarstefna",
-    "updated": "Síðast uppfært: 25. nóvember 2026",
+    "updated": "Síðast uppfært: 22. desember 2026",
     "sections": [
       {
         "h": "Hver við erum",
@@ -280,7 +280,7 @@
           "Aðeins að því marki sem þarf í framangreindum tilgangi:",
           [
             "Flugfélögum, afgreiðsluaðilum, tollyfirvöldum og erlendum umboðsaðilum, til að framkvæma sendingu.",
-            "Þjónustuaðilum sem vinna upplýsingar fyrir okkar hönd samkvæmt vinnslusamningum: hýsingaraðila vefsins (Netlify), tölvupósti og skrifstofuhugbúnaði (Microsoft 365) og tölvuþjónustu okkar (Wise lausnir ehf.).",
+            "Þjónustuaðilum sem vinna upplýsingar fyrir okkar hönd samkvæmt vinnslusamningum: hýsingaraðila vefsins (Netlify), heimsóknatölfræði án vafrakaka (Cloudflare), tölvupósti og skrifstofuhugbúnaði (Microsoft 365) og tölvuþjónustu okkar (Wise lausnir ehf.).",
             "Opinberum aðilum, þegar lög krefjast þess."
           ],
           "Þegar sending fer til lands utan Evrópska efnahagssvæðisins (EES) fá flugfélagið og umboðsaðilar þar þær upplýsingar sem þarf til að afhenda hana, enda er það nauðsynlegt til að efna samninginn. Ef þjónustuaðili vinnur upplýsingar utan EES tryggjum við að viðeigandi verndarráðstafanir séu til staðar, svo sem ákvörðun framkvæmdastjórnar ESB um fullnægjandi vernd eða stöðluð samningsákvæði hennar."
@@ -300,7 +300,7 @@
       {
         "h": "Vafrakökur",
         "p": [
-          "Vefurinn notar hvorki vafrakökur til rakningar né í auglýsingaskyni. Ef við bætum við heimsóknatölfræði síðar notum við lausn sem notar ekki vafrakökur og greinir ekki einstaka gesti, og uppfærum þessa stefnu."
+          "Vefurinn notar engar vafrakökur, hvorki til rakningar né í auglýsingaskyni. Til að sjá hve margir heimsækja vefinn og hvaða síður eru skoðaðar notum við Cloudflare Web Analytics. Það notar engar vafrakökur, geymir ekki IP-tölur og greinir ekki einstaka gesti; við sjáum aðeins samanlagðar tölur."
         ]
       },
       {
