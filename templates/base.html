@@ -101,7 +101,13 @@
     fit();
     window.addEventListener('resize', fit);
     if (document.fonts) document.fonts.ready.then(fit);
-    function scrolled() { h.classList.toggle('is-scrolled', window.scrollY > 40); }
+    // Shrinking the header moves the page up by ~34 px, which moves scrollY too; a gap between the
+    // on and off points (64 / 8 px) stops it flipping back and forth (the header shook, COO 22 Dec 2026).
+    function scrolled() {
+      var y = window.scrollY, on = h.classList.contains('is-scrolled');
+      if (!on && y > 64) h.classList.add('is-scrolled');
+      else if (on && y < 8) h.classList.remove('is-scrolled');
+    }
     scrolled();
     window.addEventListener('scroll', scrolled, { passive: true });
   })();

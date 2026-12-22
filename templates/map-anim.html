@@ -1,0 +1,119 @@
+{# Route map intro animation (COO, 22 Dec 2026): on the first visit in a browser session the routes
+   fly out from KEF to the first stops (yellow), then onward (blue) and the destination dots light up.
+   Runs once per session (sessionStorage), never with "reduce motion"; ?replay plays it again.
+   Placed right after the map so everything is hidden before the first paint. #}
+<script>
+(function () {
+  var svg = document.querySelector(".hero .map");
+  if (!svg || !window.requestAnimationFrame || !svg.querySelector("path").getTotalLength) return;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var force = /[?&]replay\b/.test(location.search);
+  try { if (!force && sessionStorage.getItem("cx-map-anim")) return; sessionStorage.setItem("cx-map-anim", "1"); } catch (e) {}
+
+  var NS = "http://www.w3.org/2000/svg";
+  var first = svg.querySelector('g[stroke="#F2C230"]'), onward = svg.querySelector('g[stroke="#7FB3F0"]');
+  var dests = svg.querySelector('g[fill="#A9CDF5"]'), hubs = svg.querySelector('g[fill="#E3EAF3"]');
+  var kef = svg.querySelector('circle[r="7"]');
+  if (!first || !onward || !dests || !hubs || !kef) return;
+  var key = function (x, y) { return Math.round(x) + "," + Math.round(y); };
+  var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var pop = function (t) { return t < 0.6 ? 1.35 * ease(t / 0.6) : 1.35 - 0.35 * ease((t - 0.6) / 0.4); };
+  var steps = [];   // {at, dur, f(p)}; p goes 0..1
+  var add = function (at, dur, f) { steps.push({ at: at, dur: dur, f: f }); };
+  var grow = function (el) { el.style.transformBox = "fill-box"; el.style.transformOrigin = "center"; el.style.transform = "scale(0)"; };
+
+  // KEF: a pulse and a ring going out
+  grow(kef);
+  var ring = document.createElementNS(NS, "circle");
+  ring.setAttribute("cx", kef.getAttribute("cx")); ring.setAttribute("cy", kef.getAttribute("cy"));
+  ring.setAttribute("r", "7"); ring.setAttribute("fill", "none"); ring.setAttribute("stroke", "#F2C230"); ring.setAttribute("stroke-width", "2");
+  ring.style.opacity = 0; kef.parentNode.insertBefore(ring, kef);
+  add(0, 500, function (p) { kef.style.transform = "scale(" + pop(p) + ")"; });
+  add(150, 900, function (p) { ring.setAttribute("r", 7 + 30 * ease(p)); ring.style.opacity = 0.9 * (1 - p); });
+
+  // hub circles and labels wait for their route
+  var hubAt = {}, hubCircles = {};
+  hubs.querySelectorAll("circle").forEach(function (c) { grow(c); hubCircles[key(+c.getAttribute("cx"), +c.getAttribute("cy"))] = c; });
+  hubs.querySelectorAll("text").forEach(function (t) { t.style.opacity = 0; });
+  var dmap = {}, dshown = [];
+  dests.querySelectorAll("circle").forEach(function (c) {
+    c.style.opacity = 0; var k = key(+c.getAttribute("cx"), +c.getAttribute("cy"));
+    (dmap[k] = dmap[k] || []).push(c);
+  });
+
+  // first legs (yellow, dashed): revealed through a solid mask line, with a bright dot at the front
+  var defs = svg.querySelector("defs") || svg.insertBefore(document.createElementNS(NS, "defs"), svg.firstChild);
+  var masks = [];
+  first.querySelectorAll("path").forEach(function (path, i) {
+    var L = path.getTotalLength(), end = path.getPointAtLength(L), k = key(end.x, end.y);
+    var m = document.createElementNS(NS, "mask"), id = "cx-leg-" + i;
+    m.id = id; m.setAttribute("maskUnits", "userSpaceOnUse");
+    m.setAttribute("x", "-50"); m.setAttribute("y", "-50"); m.setAttribute("width", "700"); m.setAttribute("height", "450");
+    var line = path.cloneNode(); line.setAttribute("stroke", "#fff"); line.setAttribute("stroke-width", "5"); line.setAttribute("fill", "none");
+    line.setAttribute("stroke-dasharray", L + " " + L); line.setAttribute("stroke-dashoffset", L);
+    m.appendChild(line); defs.appendChild(m); masks.push(m);
+    path.setAttribute("mask", "url(#" + id + ")");
+    var dot = document.createElementNS(NS, "circle"); dot.setAttribute("r", "2.6"); dot.setAttribute("fill", "#FFE38A"); dot.style.opacity = 0;
+    first.parentNode.appendChild(dot);
+    var at = 350 + i * 70, dur = 650 + L * 4;
+    add(at, dur, function (p) {
+      var e = ease(p), q = path.getPointAtLength(L * e);
+      line.setAttribute("stroke-dashoffset", L * (1 - e));
+      dot.setAttribute("cx", q.x); dot.setAttribute("cy", q.y); dot.style.opacity = p < 1 ? 1 : 0;
+      if (p >= 1 && dot.parentNode) dot.parentNode.removeChild(dot);
+    });
+    var arrive = at + dur;
+    hubAt[k] = Math.min(hubAt[k] || Infinity, arrive);
+    if (hubCircles[k]) add(arrive - 80, 450, (function (c) { return function (p) { c.style.transform = "scale(" + pop(p) + ")"; }; })(hubCircles[k]));
+  });
+  var lastHub = Math.max.apply(null, Object.keys(hubAt).map(function (k) { return hubAt[k]; }));
+  // labels fade in near their circle's arrival (label sits next to the circle before it in the markup)
+  hubs.querySelectorAll("text").forEach(function (t) {
+    var c = t.previousElementSibling, k = c ? key(+c.getAttribute("cx"), +c.getAttribute("cy")) : null;
+    add((hubAt[k] || lastHub) + 100, 400, function (p) { t.style.opacity = p; });
+  });
+
+  // onward legs (blue): drawn from their hub, staggered, then the destination dot lights up
+  var paths = onward.querySelectorAll("path");
+  paths.forEach(function (path, i) {
+    var L = path.getTotalLength(), s = path.getPointAtLength(0), e = path.getPointAtLength(L);
+    path.style.strokeDasharray = L + " " + L; path.style.strokeDashoffset = L;
+    var at = (hubAt[key(s.x, s.y)] || lastHub) + 50 + ((i * 7919) % 1000) * 0.9, dur = 500 + L * 2.5;
+    add(at, dur, function (p) { path.style.strokeDashoffset = L * (1 - ease(p)); });
+    (dmap[key(e.x, e.y)] || []).forEach(function (c) {
+      if (c._cx) return; c._cx = 1; dshown.push(c);
+      grow(c); c.style.opacity = 1;
+      add(at + dur - 60, 350, function (p) { c.style.transform = "scale(" + pop(p) + ")"; });
+    });
+  });
+  // dots with no drawn route (e.g. reached straight from KEF) fade in at the end
+  dests.querySelectorAll("circle").forEach(function (c) {
+    if (!c._cx) add(lastHub + 300, 600, function (p) { c.style.opacity = p; });
+  });
+
+  var t0 = null;
+  function frame(now) {
+    if (t0 === null) t0 = now;
+    var t = now - t0, running = false;
+    for (var i = 0; i < steps.length; i++) {
+      var s = steps[i];
+      if (s.done) continue;
+      if (t < s.at) { running = true; continue; }
+      var p = Math.min(1, (t - s.at) / s.dur);
+      s.f(p);
+      if (p >= 1) s.done = true; else running = true;
+    }
+    if (running) requestAnimationFrame(frame); else cleanup();
+  }
+  function cleanup() {
+    first.querySelectorAll("path").forEach(function (p) { p.removeAttribute("mask"); });
+    masks.forEach(function (m) { m.parentNode.removeChild(m); });
+    if (ring.parentNode) ring.parentNode.removeChild(ring);
+    svg.querySelectorAll("path, circle, text").forEach(function (el) {
+      el.style.removeProperty("stroke-dasharray"); el.style.removeProperty("stroke-dashoffset");
+      el.style.removeProperty("transform"); el.style.removeProperty("opacity");
+    });
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
