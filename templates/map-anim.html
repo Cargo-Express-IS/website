@@ -13,7 +13,7 @@
   var NS = "http://www.w3.org/2000/svg";
   var first = svg.querySelector('g[stroke="#F2C230"]'), onward = svg.querySelector('g[stroke="#7FB3F0"]');
   var dests = svg.querySelector('g[fill="#A9CDF5"]'), hubs = svg.querySelector('g[fill="#E3EAF3"]');
-  var kef = svg.querySelector('circle[r="7"]');
+  var kef = svg.querySelector(".map__kef");
   if (!first || !onward || !dests || !hubs || !kef) return;
   var key = function (x, y) { return Math.round(x) + "," + Math.round(y); };
   var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
@@ -26,10 +26,10 @@
   grow(kef);
   var ring = document.createElementNS(NS, "circle");
   ring.setAttribute("cx", kef.getAttribute("cx")); ring.setAttribute("cy", kef.getAttribute("cy"));
-  ring.setAttribute("r", "7"); ring.setAttribute("fill", "none"); ring.setAttribute("stroke", "#F2C230"); ring.setAttribute("stroke-width", "2");
+  var r0 = +kef.getAttribute("r"); ring.setAttribute("r", r0); ring.setAttribute("fill", "none"); ring.setAttribute("stroke", "#F2C230"); ring.setAttribute("stroke-width", "2");
   ring.style.opacity = 0; kef.parentNode.insertBefore(ring, kef);
   add(0, 500, function (p) { kef.style.transform = "scale(" + pop(p) + ")"; });
-  add(150, 900, function (p) { ring.setAttribute("r", 7 + 30 * ease(p)); ring.style.opacity = 0.9 * (1 - p); });
+  add(150, 900, function (p) { ring.setAttribute("r", r0 + 26 * ease(p)); ring.style.opacity = 0.9 * (1 - p); });
 
   // hub circles and labels wait for their route
   var hubAt = {}, hubCircles = {};
@@ -53,7 +53,7 @@
     line.setAttribute("stroke-dasharray", L + " " + L); line.setAttribute("stroke-dashoffset", L);
     m.appendChild(line); defs.appendChild(m); masks.push(m);
     path.setAttribute("mask", "url(#" + id + ")");
-    var dot = document.createElementNS(NS, "circle"); dot.setAttribute("r", "2.6"); dot.setAttribute("fill", "#FFE38A"); dot.style.opacity = 0;
+    var dot = document.createElementNS(NS, "circle"); dot.setAttribute("r", "2.1"); dot.setAttribute("fill", "#FFE38A"); dot.style.opacity = 0;
     first.parentNode.appendChild(dot);
     var at = 350 + i * 70, dur = 650 + L * 4;
     add(at, dur, function (p) {
