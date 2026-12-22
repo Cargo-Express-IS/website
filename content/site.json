@@ -147,5 +147,11 @@
       "phone": "+354 527 0222",
       "status": "leave"
     }
-  ]
+  ],
+  "_photos_note": "Finnair Cargo photos (Dec 2026, with Finnair's permission to confirm): service cards by icon, the band under Services, and the tall photo in the airlines section. Files in static/img/finnair/, made from website/Finnair Photos/. Credit once in the footer.",
+  "service_photos": {
+    "fish": "salmon",
+    "pharma": "a350-loading",
+    "projects": "forklifts"
+  }
 }

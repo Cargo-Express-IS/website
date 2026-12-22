@@ -97,9 +97,29 @@
         <div class="section-head">
           <h2 class="h2" id="services-title">{{ t.services.title }}</h2>
         </div>
-        <ul class="cards">
-          {% for s in t.services["items"] %}
-          <li class="card{% if s.get('wide') %} card--wide{% endif %}">
+{# Main services with a photo (in the order of site.service_photos), then the rest as compact cards (Dec 2026). #}
+        {% set items = t.services["items"] %}
+        <ul class="cards cards--photos">
+          {% for key in site.service_photos %}{% for s in items if s.icon == key %}
+          <li class="card card--photo">
+            <img class="card__img" src="/img/finnair/{{ site.service_photos[key] }}-card.jpg" alt="" width="960" height="540" loading="lazy">
+            <div class="card__inner">
+              <div class="card__icon">{{ icon(s.icon) }}</div>
+              <h3>{{ s.title }}</h3>
+              {% if s.get('badge') %}<p class="card__badge">{{ s.badge }}</p>{% endif %}
+              <p>{{ s.text }}</p>
+              {% if s.get('list') %}
+              <ul class="card__list">
+                {% for item in s.list %}<li>{{ item }}</li>{% endfor %}
+              </ul>
+              {% endif %}
+            </div>
+          </li>
+          {% endfor %}{% endfor %}
+        </ul>
+        <ul class="cards cards--more">
+          {% for s in items if s.icon not in site.service_photos %}
+          <li class="card card--small">
             <div class="card__icon">{{ icon(s.icon) }}</div>
             <h3>{{ s.title }}</h3>
             {% if s.get('badge') %}<p class="card__badge">{{ s.badge }}</p>{% endif %}
@@ -114,6 +134,11 @@
         </ul>
       </div>
     </section>
+
+    {# Photo band between Services and the network (Finnair Cargo photo; bottom of the picture kept) #}
+    <figure class="photo-band" aria-hidden="true">
+      <img src="/img/finnair/cool-terminal-band-2000.jpg" srcset="/img/finnair/cool-terminal-band-1000.jpg 1000w, /img/finnair/cool-terminal-band-2000.jpg 2000w" sizes="100vw" alt="" width="2000" height="1000" loading="lazy">
+    </figure>
 
     <!-- Network -->
     <section class="section section--white" id="network" aria-labelledby="network-title">
@@ -229,6 +254,7 @@
     <!-- For airlines -->
     <section class="section section--navy" id="airlines" aria-labelledby="airlines-title">
       <div class="wrap reps">
+        <figure class="reps__photo" aria-hidden="true"><img src="/img/finnair/warehouse-side.jpg" alt="" width="600" height="920" loading="lazy"></figure>
         <div class="reps__text">
           <p class="eyebrow">{{ t.airlines_section.eyebrow }}</p>
           <h2 class="h2" id="airlines-title">{{ t.airlines_section.title }}</h2>

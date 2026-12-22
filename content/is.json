@@ -69,7 +69,6 @@
     "items": [
       {
         "icon": "fish",
-        "wide": true,
         "title": "Ferskar sjávarafurðir",
         "text": "Ferskur fiskur og sjávarafurðir frá Íslandi á markaði erlendis. Yfir 4.000 hitastýrðar sendingar afgreiddar fyrir viðskiptavini okkar.",
         "list": [
@@ -110,7 +109,6 @@
       },
       {
         "icon": "ddp",
-        "wide": true,
         "title": "DDP til Bretlands og Evrópu",
         "text": "Afhent með greiddum gjöldum (DDP) til Bretlands og meginlands Evrópu: tollafgreiðsla, aðflutningsgjöld og afhending í okkar höndum, svo viðtakandinn fær vöruna tollafgreidda."
       }
@@ -222,7 +220,8 @@
     ],
     "links_title": "Flýtileiðir",
     "privacy": "Persónuverndarstefna",
-    "country": "Ísland"
+    "country": "Ísland",
+    "photo_credit": "Ljósmyndir: Finnair Cargo"
   },
   "thanks": {
     "title": "Takk, beiðnin þín er komin til okkar.",

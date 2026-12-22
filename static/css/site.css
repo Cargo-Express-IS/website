@@ -218,7 +218,6 @@ textarea.input { resize: vertical; min-height: 96px; }
 @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
 /* Wide cards fill the 3-column grid evenly (7 cards = 3 full rows). In 2 columns only the first card is wide. */
-@media (min-width: 901px) { .card--wide { grid-column: span 2; } }
 @media (min-width: 561px) and (max-width: 900px) { .cards > .card:first-child { grid-column: span 2; } }
 .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .card__icon { width: 44px; height: 44px; border-radius: 10px; background: var(--pale); color: var(--navy); display: grid; place-items: center; margin-bottom: 16px; }
@@ -438,3 +437,24 @@ html { scroll-padding-top: 120px; }
   .person--card .person__body { padding: 0; }
 }
 .person__status { white-space: nowrap; }
+
+/* Services with Finnair Cargo photos (Dec 2026): three photo cards, then four compact cards in one row. */
+.cards--photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards--more { margin-top: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card--photo { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.card__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--pale); }
+.card__inner { padding: 24px; }
+.card--small { padding: 18px 20px; }
+.card--small .card__icon { width: 36px; height: 36px; margin-bottom: 10px; }
+.card--small h3 { font-size: 16px; }
+.card--small p { font-size: 14px; }
+@media (max-width: 1000px) { .cards--photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards--more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .cards--photos, .cards--more { grid-template-columns: 1fr; } }
+/* Full-width photo band under Services */
+.photo-band { margin: 0; }
+.photo-band img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; max-height: 720px; object-fit: cover; object-position: 50% 100%; }
+/* Tall photo beside the text in the airlines section */
+.reps__photo { flex: 0 0 280px; margin: 0; align-self: stretch; }
+.reps__photo img { display: block; width: 100%; height: 100%; max-height: 460px; object-fit: cover; border-radius: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28); }
+@media (min-width: 1100px) { .reps:has(.reps__photo) { flex-wrap: nowrap; gap: 36px; } .reps:has(.reps__photo) .reps__text, .reps:has(.reps__photo) .reps__list { flex: 1 1 0; } }
+@media (max-width: 1099px) { .reps__photo { flex-basis: 100%; } .reps__photo img { max-height: 320px; } }

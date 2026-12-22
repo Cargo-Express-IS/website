@@ -69,7 +69,6 @@
     "items": [
       {
         "icon": "fish",
-        "wide": true,
         "title": "Fresh seafood shipments",
         "text": "Fresh fish and seafood from Iceland to markets abroad. Over 4,000 temperature-controlled shipments handled for our customers.",
         "list": [
@@ -110,7 +109,6 @@
       },
       {
         "icon": "ddp",
-        "wide": true,
         "title": "DDP to the UK and Europe",
         "text": "Delivered Duty Paid (DDP) service to the UK and Continental Europe: import customs, duties and delivery handled, so the consignee receives the goods cleared."
       }
@@ -222,7 +220,8 @@
     ],
     "links_title": "Quick links",
     "privacy": "Privacy policy",
-    "country": "Iceland"
+    "country": "Iceland",
+    "photo_credit": "Photos: Finnair Cargo"
   },
   "thanks": {
     "title": "Thanks, we've received your request.",

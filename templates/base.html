@@ -142,7 +142,7 @@
         </ul>
       </div>
     </div>
-    <div class="wrap footer__bottom">© {{ year }} {{ site.company }} · kt. {{ site.kennitala }}</div>
+    <div class="wrap footer__bottom">© {{ year }} {{ site.company }} · kt. {{ site.kennitala }}{% if site.get('service_photos') %} · {{ t.footer.photo_credit }}{% endif %}</div>
   </footer>
 {% block scripts %}{% endblock %}
 </body>
